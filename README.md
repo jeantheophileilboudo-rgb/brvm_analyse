@@ -15,9 +15,9 @@ Projet d'analyse des états financiers de 50 sociétés cotées à la Bourse Ré
 
 ## Méthode
 
-1. **Contrôle de qualité** : couverture par société et par année, doublons, cohérence entre les trois tableaux, équilibre du bilan, détection des sauts anormaux, journal de 12 anomalies (`outputs/journal_anomalies.csv`).
+1. **Contrôle de qualité** : couverture par société et par année, doublons, cohérence entre les trois tableaux, équilibre du bilan, détection des sauts anormaux, journal de 12 anomalies journal de 12 anomalies ([journal_anomalies.csv](outputs/journal_anomalies.csv))..
 2. **Séparation des financières et des autres sociétés**, car leurs comptes ne se lisent pas de la même façon.
-3. **Classification sectorielle** saisie d'après la liste de la BRVM (`data/secteurs.csv`) ; 3 sociétés disparues ou fusionnées ont été classées d'après leur activité.
+3. **Classification sectorielle** saisie d'après la liste de la BRVM ([secteurs.csv](data/secteurs.csv)) ; 3 sociétés disparues ou fusionnées ont été classées d'après leur activité.
 4. **Ratios** : marges, ROE, ROA, levier, liquidité, croissance, ratios bancaires.
 5. **ROE fiable** : calculé seulement si les capitaux propres dépassent 1 % du total d'actif. L'effet de ce filtre est mesuré (voir Limites).
 
@@ -48,7 +48,7 @@ Tous les montants sont des valeurs de fin d'exercice. Un ratio n'est calculé qu
 
 - L'équilibre actif = passif + capitaux propres est respecté sur toutes les lignes comparables (1 020), sans écart supérieur à 0,1 %. Ce résultat confirme le contrôle annoncé par l'auteur de la base.
 - 24 années manquantes à l'intérieur des séries du bilan, et 93 lignes société-année sans flux de trésorerie (surtout pour des sociétés financières).
-- 12 anomalies documentées, à vérifier dans les rapports annuels.
+- 12 anomalies documentées dans le [journal des anomalies](outputs/journal_anomalies.csv), à vérifier dans les rapports annuels..
 
 ### Rentabilité dans le temps
 
@@ -92,13 +92,15 @@ Tous les montants sont des valeurs de fin d'exercice. Un ratio n'est calculé qu
 
 ## Structure du dépôt
 
-- `notebooks/` : analyses
-- `outputs/` : graphiques et journal des anomalies
-- `data/secteurs.csv` : classification sectorielle ; les données financières ne sont pas publiées
-- `requirements.txt` : bibliothèques utilisées
+## Structure du dépôt
+
+- [`notebooks/`](notebooks/) : analyses
+- [`outputs/`](outputs/) : graphiques et [journal des anomalies](outputs/journal_anomalies.csv)
+- [`data/secteurs.csv`](data/secteurs.csv) : classification sectorielle ; les données financières ne sont pas publiées
+- [`requirements.txt`](requirements.txt) : bibliothèques utilisées
 
 ## Reproduire
 
-Installer les bibliothèques avec `pip install -r requirements.txt`, obtenir la base auprès de son auteur, la placer dans `data/raw/`, puis exécuter le notebook `notebooks/01_exploration.ipynb`.
+Installer les bibliothèques avec `pip install -r requirements.txt`, obtenir la base auprès de son auteur, la placer dans `data/raw/`, puis exécuter le notebook [notebooks/01_exploration.ipynb](notebooks/01_exploration.ipynb).
 
 Auteur : Jean Théophile Ilboudo www.linkedin.com/in/wend-nongré-jean-théophile-ilboudo-a65357222
